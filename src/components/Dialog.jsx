@@ -4,8 +4,6 @@ export default function Dialog({ title, onClose, children, footer }) {
   const panelRef = useRef(null);
 
   useEffect(() => {
-    const previousFocus = document.activeElement;
-
     function onKey(event) {
       if (event.key === "Escape") onClose();
     }
@@ -16,17 +14,20 @@ export default function Dialog({ title, onClose, children, footer }) {
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = previous;
-      if (previousFocus && document.body.contains(previousFocus)) {
-        previousFocus.focus();
-      }
     };
   }, [onClose]);
 
   useEffect(() => {
+    const previousFocus = document.activeElement;
     const first =
       panelRef.current &&
       panelRef.current.querySelector("input, select, button");
     if (first) first.focus();
+    return () => {
+      if (previousFocus && document.body.contains(previousFocus)) {
+        previousFocus.focus();
+      }
+    };
   }, []);
 
   return (
