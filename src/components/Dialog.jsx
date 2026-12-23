@@ -33,7 +33,12 @@ export default function Dialog({ title, onClose, children, footer }) {
   return (
     <div
       className="dialog-backdrop"
-      onMouseDown={(e) => e.target === e.currentTarget && onClose()}
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) {
+          e.preventDefault();
+          onClose();
+        }
+      }}
     >
       <div
         className="dialog"
@@ -48,7 +53,7 @@ export default function Dialog({ title, onClose, children, footer }) {
             type="button"
             className="dialog__close"
             onClick={onClose}
-            aria-label="Close"
+            aria-label="Close" 
           >
             ×
           </button>
